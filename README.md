@@ -95,32 +95,37 @@ docker compose -f compose.dev.yaml exec quasar npm run typecheck
 docker compose -f compose.dev.yaml down
 ```
 
-## Lint, typecheck e CI
+## Lint, typecheck, test e CI
 
-Checagem completa (mesmo pipeline do GitHub Actions) — no **host** com Node **22+** (recomendado) ou no container:
+Checagem completa (mesmo pipeline do GitHub Actions) — preferir o **container** (Node **24**, igual ao Actions):
 
 ```bash
-# Host
+# No container (recomendado)
+docker compose -f compose.dev.yaml exec quasar npm run ci:check
+
+# Host com Node 24 (ou 22.12+)
 npm ci
 npm run ci:check
-
-# Ou no container
-docker compose -f compose.dev.yaml exec quasar npm run ci:check
 ```
 
 Scripts npm:
 
-| Script               | O que faz                             |
-| -------------------- | ------------------------------------- |
-| `npm run lint`       | oxfmt (escreve) + oxlint `--fix`      |
-| `npm run lint:check` | oxfmt `--check` + oxlint (não altera) |
-| `npm run typecheck`  | `vue-tsc --noEmit`                    |
-| `npm run build`      | `quasar build`                        |
-| `npm run ci:check`   | `lint:check` + `typecheck` + `build`  |
+| Script               | O que faz                                               |
+| -------------------- | ------------------------------------------------------- |
+| `npm run audit`      | `npm audit --audit-level=high`                          |
+| `npm run lint`       | oxfmt (escreve) + oxlint `--fix`                        |
+| `npm run lint:check` | oxfmt `--check` + oxlint (não altera)                   |
+| `npm run typecheck`  | `vue-tsc --noEmit`                                      |
+| `npm run test`       | Vitest (`vitest run`)                                   |
+| `npm run test:watch` | Vitest em watch                                         |
+| `npm run build`      | `quasar build`                                          |
+| `npm run ci:check`   | `audit` + `lint:check` + `typecheck` + `test` + `build` |
+
+Testes unitários usam a AE oficial `@quasar/testing-unit-vitest` (config derivada do `quasar.config.ts`). Arquivos em `test/vitest/__tests__/`.
 
 ### GitHub Actions
 
-Workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml): em push/PR para `main`/`master`, Node **22**, `npm ci` e `npm run ci:check`.
+Workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml): em push/PR para `main`/`master`, Node **24**, `npm ci` e `npm run ci:check` (idêntico ao gate local).
 
 ## Estrutura Docker
 
@@ -138,9 +143,11 @@ docker/
 
 - Quasar 2 + `@quasar/app-vite` v3
 - Vue 3 Composition API (`<script setup>`)
-- TypeScript
+- TypeScript 6
 - Axios + Pinia (auth SPA)
+- Vitest via `@quasar/testing-unit-vitest`
 - oxlint + oxfmt
+- Node **24** no Docker e no CI
 
 ## Observações
 

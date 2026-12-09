@@ -12,7 +12,7 @@ on:
 
 jobs:
   ci:
-    name: Lint, typecheck & build
+    name: Audit, lint, typecheck, test & build
     runs-on: ubuntu-latest
 
     steps:
@@ -22,7 +22,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
           cache: npm
 
       - name: Install dependencies

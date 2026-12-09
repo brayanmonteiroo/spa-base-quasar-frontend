@@ -17,10 +17,16 @@
   "scripts": {
     "lint": "oxfmt && oxlint --fix",
     "lint:check": "oxfmt --check && oxlint",
-    "ci:check": "npm run lint:check && npm run typecheck && npm run build",
-    "dev": "quasar dev",
-    "build": "quasar build",
     "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:unit": "vitest",
+    "test:unit:ci": "vitest run",
+    "test:unit:ui": "vitest --ui",
+    "build": "quasar build",
+    "audit": "npm audit --audit-level=high",
+    "ci:check": "npm run audit && npm run lint:check && npm run typecheck && npm run test && npm run build",
+    "dev": "quasar dev",
     "postinstall": "quasar prepare --silent"
   },
   "dependencies": {
@@ -33,17 +39,21 @@
   },
   "devDependencies": {
     "@quasar/app-vite": "^3.3.0",
+    "@quasar/quasar-app-extension-testing-unit-vitest": "^3.0.1",
     "@types/node": "^22.19.11",
+    "@vitest/ui": "^4.1.12",
+    "@vue/test-utils": "^2.6.0",
     "autoprefixer": "^10.4.27",
     "oxfmt": "^0.x",
     "oxlint": "^1.x",
     "oxlint-tsgolint": "^7.0.2001",
     "postcss": "^8.5.8",
     "typescript": "^6.0.0",
+    "vitest": "^4.1.12",
     "vue-tsc": "^3.3.3"
   },
   "engines": {
-    "node": ">= 26 || ^24 || ^22.12"
+    "node": "^24 || ^22.12 || >= 26"
   },
   "productName": "Quasar App"
 }
