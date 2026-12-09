@@ -4,6 +4,8 @@
 import { defineConfig } from "#q-app";
 
 export default defineConfig((/* ctx */) => {
+  const apiConnectSrc = process.env.VITE_API_URL ?? "http://localhost:8097";
+
   return {
     // https://v2.quasar.dev/quasar-cli-vite/prefetch-feature
     // preFetch: true,
@@ -11,7 +13,9 @@ export default defineConfig((/* ctx */) => {
     // app boot file (/src/boot)
     // --> boot files are part of "main.js"
     // https://v2.quasar.dev/quasar-cli-vite/boot-files
-    boot: ["pinia", "axios", "auth", "dark"],
+    // Pinia: src/stores/index.ts (oficial Quasar; não usar boot/pinia)
+    // Axios: módulo `@/boot/axios` (sem hook de boot — só Composition API)
+    boot: ["auth", "dark"],
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#css
     css: ["app.scss"],
@@ -30,13 +34,13 @@ export default defineConfig((/* ctx */) => {
       "material-icons" // optional, you are not bound to it
     ],
 
+    // Exposed to index.html (EJS) for CSP connect-src in production builds.
+    htmlVariables: {
+      apiConnectSrc
+    },
+
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#build
     build: {
-      target: {
-        // browser: 'baseline-widely-available',
-        // node: 'node22'
-      },
-
       typescript: {
         strict: true,
         vueShim: true
@@ -44,7 +48,9 @@ export default defineConfig((/* ctx */) => {
       },
 
       // https://v2.quasar.dev/quasar-cli-vite/page-routing-with-vue-router#filename-based-routing
-      // filenameBasedRouting: true,
+      filenameBasedRouting: {
+        caseSensitive: true
+      },
 
       vueRouterMode: "history" // available values: 'hash', 'history'
       // vueRouterBase,

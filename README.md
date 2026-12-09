@@ -59,6 +59,9 @@ docker compose -f compose.dev.yaml watch
 
 ## Rotas da SPA
 
+Rotas por arquivo (`build.filenameBasedRouting: true`) em `src/pages/`.
+Layouts são páginas-pai (`index.vue`, `admin.vue`) com `<router-view />`.
+
 | Rota                    | Acesso           |
 | ----------------------- | ---------------- |
 | `/`                     | Login (guest)    |
@@ -70,11 +73,13 @@ docker compose -f compose.dev.yaml watch
 | `/admin/users/:id/edit` | Editar usuário   |
 
 Guards: guest autenticado → `/admin/dashboard`; `/admin/*` sem sessão → `/`.
+Em produção, o host precisa fallback para `index.html` (history mode).
 
 ## Auth (Axios + Sanctum + Pinia)
 
-- Boots: `pinia`, `axios`, `auth` em `quasar.config.ts`
-- Axios com `withCredentials` e `withXSRFToken`
+- Pinia via `src/stores/index.ts` (`defineStore` de `#q-app`)
+- Boots: `auth`, `dark` em `quasar.config.ts`
+- Axios em `@/boot/axios` (`withCredentials` + `withXSRFToken`)
 - Store `src/stores/auth.ts`: CSRF, login, logout, `fetchUser`
 - Interceptor: `401`/`419` limpa sessão e redireciona para login
 
@@ -143,11 +148,25 @@ docker/
 
 - Quasar 2 + `@quasar/app-vite` v3
 - Vue 3 Composition API (`<script setup>`)
-- TypeScript 6
-- Axios + Pinia (auth SPA)
+- TypeScript 6 (strict + vueShim)
+- Filename-based routing (Vue Router 5)
+- Axios + Pinia (auth SPA; Pinia via `stores/index.ts`)
 - Vitest via `@quasar/testing-unit-vitest`
 - oxlint + oxfmt
 - Node **24** no Docker e no CI
+
+## Assistentes de IA (Quasar)
+
+Skills oficiais em `.agents/skills/` (lock em `skills-lock.json`), via
+[`quasarframework/agent-skills`](https://github.com/quasarframework/agent-skills).
+
+MCP `@quasar/mcp` (docs + API dos pacotes instalados no projeto):
+
+- Cursor: `.cursor/mcp.json`
+- VS Code / Copilot: `.vscode/mcp.json`
+
+No monorepo, a raiz também tem `.cursor/mcp.json` com `--project spa-base-quasar-frontend`.
+Após clonar, reinicie o cliente MCP se o servidor Quasar não aparecer.
 
 ## Observações
 

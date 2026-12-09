@@ -5,8 +5,7 @@ import {
   createWebHashHistory,
   createWebHistory
 } from "vue-router";
-
-import routes from "./routes";
+import { routes, handleHotUpdate } from "vue-router/auto-routes";
 
 /*
  * If not building with SSR mode, you can
@@ -28,11 +27,15 @@ export default defineRouter((/* { store, ssrContext } */) => {
     scrollBehavior: () => ({ left: 0, top: 0 }),
     routes,
 
-    // Leave this as is and make changes in quasar.conf.js instead!
-    // quasar.conf.js -> build -> vueRouterMode
-    // quasar.conf.js -> build -> publicPath
+    // Leave this as is and make changes in quasar.config.ts instead!
+    // quasar.config.ts -> build -> vueRouterMode
+    // quasar.config.ts -> build -> publicPath
     history: createHistory(import.meta.env.QUASAR_VUE_ROUTER_BASE)
   });
+
+  if (import.meta.hot) {
+    handleHotUpdate(Router);
+  }
 
   return Router;
 });

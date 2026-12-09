@@ -1,6 +1,6 @@
 import { defineBoot } from "#q-app";
 import { Notify } from "quasar";
-import type { RouteLocationNormalized } from "vue-router";
+import type { RouteLocationNormalized, RouteLocationRaw } from "vue-router";
 import { useAuthStore } from "@/stores/auth";
 import { api } from "@/boot/axios";
 import { Permission } from "@/constants/permissions";
@@ -40,7 +40,7 @@ export default defineBoot(({ router }) => {
     return permission === undefined || auth.can(permission);
   }
 
-  function firstAllowedAdminRoute(): { name: string } {
+  function firstAllowedAdminRoute(): RouteLocationRaw {
     if (auth.can(Permission.DashboardView)) {
       return { name: "admin-dashboard" };
     }
@@ -110,7 +110,11 @@ export default defineBoot(({ router }) => {
 
       const fallback = firstAllowedAdminRoute();
 
-      if (fallback.name === to.name) {
+      if (
+        typeof fallback === "object" &&
+        "name" in fallback &&
+        fallback.name === to.name
+      ) {
         return { name: "login" };
       }
 

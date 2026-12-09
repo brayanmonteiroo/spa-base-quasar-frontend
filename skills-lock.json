@@ -1,0 +1,75 @@
+{
+  "skills": {
+    "quasar-app-extension-development": {
+      "commit": "f9f394b2e7f298ac41df598b3b1e4dbce64bb094",
+      "computedHash": "d68af3b054d88ea0a44dd1b8243fb19832e900a7820d288cbd55494ab5333165",
+      "skillPath": "skills/quasar-app-extension-development/SKILL.md",
+      "source": "quasarframework/agent-skills",
+      "sourceType": "github"
+    },
+    "quasar-bex-development": {
+      "commit": "f9f394b2e7f298ac41df598b3b1e4dbce64bb094",
+      "computedHash": "5bcfb4c6365143ff002a89002902adde1acb7d13c113ab196d05126324f2ee0f",
+      "skillPath": "skills/quasar-bex-development/SKILL.md",
+      "source": "quasarframework/agent-skills",
+      "sourceType": "github"
+    },
+    "quasar-capacitor-development": {
+      "commit": "f9f394b2e7f298ac41df598b3b1e4dbce64bb094",
+      "computedHash": "594d1cfd76eeff20dae0272faac2f37328bd799604e5e74860b77c916be0c318",
+      "skillPath": "skills/quasar-capacitor-development/SKILL.md",
+      "source": "quasarframework/agent-skills",
+      "sourceType": "github"
+    },
+    "quasar-cordova-development": {
+      "commit": "f9f394b2e7f298ac41df598b3b1e4dbce64bb094",
+      "computedHash": "4d033be673a70ac6ac9d3f113034f60c12886682674cc2eb31ec0c7aac23a92d",
+      "skillPath": "skills/quasar-cordova-development/SKILL.md",
+      "source": "quasarframework/agent-skills",
+      "sourceType": "github"
+    },
+    "quasar-development": {
+      "commit": "f9f394b2e7f298ac41df598b3b1e4dbce64bb094",
+      "computedHash": "2b21f27706d0c50008bafd2b90c9e21e0f05a8382d950d20f95fad667bfdf9be",
+      "skillPath": "skills/quasar-development/SKILL.md",
+      "source": "quasarframework/agent-skills",
+      "sourceType": "github"
+    },
+    "quasar-electron-development": {
+      "commit": "f9f394b2e7f298ac41df598b3b1e4dbce64bb094",
+      "computedHash": "f15bb283d481d2388435a4393b8a597269880c0218187a8b7b11b9bc67174927",
+      "skillPath": "skills/quasar-electron-development/SKILL.md",
+      "source": "quasarframework/agent-skills",
+      "sourceType": "github"
+    },
+    "quasar-pwa-development": {
+      "commit": "f9f394b2e7f298ac41df598b3b1e4dbce64bb094",
+      "computedHash": "f4f8561eb5ff0c464ccab0f897969fffd7c8e67f8f167cfa75437bb54da73d48",
+      "skillPath": "skills/quasar-pwa-development/SKILL.md",
+      "source": "quasarframework/agent-skills",
+      "sourceType": "github"
+    },
+    "quasar-spa-development": {
+      "commit": "f9f394b2e7f298ac41df598b3b1e4dbce64bb094",
+      "computedHash": "dd7dee316651af4434b6f3ff1167a3e7a95e80ab5a1d313b815cf96641edec58",
+      "skillPath": "skills/quasar-spa-development/SKILL.md",
+      "source": "quasarframework/agent-skills",
+      "sourceType": "github"
+    },
+    "quasar-ssg-development": {
+      "commit": "f9f394b2e7f298ac41df598b3b1e4dbce64bb094",
+      "computedHash": "8a2bb98a99dfa11998a05a6fbbf85c652baae1165b0deade60798156a15f87c5",
+      "skillPath": "skills/quasar-ssg-development/SKILL.md",
+      "source": "quasarframework/agent-skills",
+      "sourceType": "github"
+    },
+    "quasar-ssr-development": {
+      "commit": "f9f394b2e7f298ac41df598b3b1e4dbce64bb094",
+      "computedHash": "41ebada889202d165039377c5330b486593fdafdb1a7d2b2a7b3a5742bf83f2d",
+      "skillPath": "skills/quasar-ssr-development/SKILL.md",
+      "source": "quasarframework/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

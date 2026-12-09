@@ -15,7 +15,7 @@ export interface BreadcrumbMeta {
   /** Texto do crumb (ou função para rótulos dinâmicos). */
   label: BreadcrumbLabel;
   /** Nome da rota-pai na trilha (ex.: admin-users). */
-  parent?: string;
+  parent?: RouteRecordName;
 }
 
 export interface BreadcrumbItem {
@@ -53,7 +53,7 @@ export function useBreadcrumbs() {
       });
 
       const parentName = currentMeta.parent;
-      if (!parentName) {
+      if (parentName == null) {
         break;
       }
 

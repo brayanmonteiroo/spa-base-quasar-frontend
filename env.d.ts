@@ -12,6 +12,9 @@
  *   readonly MY_OTHER_VAR: string;
  * }
  */
+
+/// <reference types="vue-router/auto-routes" />
+
 interface ImportMetaEnv {
   readonly VITE_API_URL?: string;
 }
