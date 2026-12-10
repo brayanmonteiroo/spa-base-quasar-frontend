@@ -7,11 +7,18 @@ definePage({
   }
 });
 
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { useRouter, type RouteLocationRaw } from "vue-router";
 import { Notify } from "quasar";
+import DashboardSeriesCard from "@/components/dashboard/DashboardSeriesCard.vue";
 import { Permission } from "@/constants/permissions";
-import { fetchDashboardStats, type DashboardStats } from "@/services/dashboard";
+import {
+  fetchDashboardSeries,
+  fetchDashboardStats,
+  type DashboardSeriesPoint,
+  type DashboardSeriesRange,
+  type DashboardStats
+} from "@/services/dashboard";
 import { useAuthStore } from "@/stores/auth";
 import { getApiErrorMessage } from "@/utils/api-error";
 
@@ -29,6 +36,11 @@ interface DashboardCard {
 const auth = useAuthStore();
 const router = useRouter();
 const isLoading = ref(false);
+const isSeriesLoading = ref(false);
+const usersRange = ref<DashboardSeriesRange>("30d");
+const auditsRange = ref<DashboardSeriesRange>("30d");
+const usersSeries = ref<DashboardSeriesPoint[]>([]);
+const auditsSeries = ref<DashboardSeriesPoint[]>([]);
 const stats = ref<DashboardStats>({
   users: 0,
   roles: 0,
@@ -111,7 +123,38 @@ function onCardClick(card: DashboardCard): void {
   void router.push(card.to);
 }
 
-async function loadStats(): Promise<void> {
+async function loadSeries(
+  target: "users" | "audits",
+  range: DashboardSeriesRange
+): Promise<void> {
+  if (!auth.can(Permission.DashboardCards)) {
+    return;
+  }
+
+  isSeriesLoading.value = true;
+
+  try {
+    const response = await fetchDashboardSeries(range);
+
+    if (target === "users") {
+      usersSeries.value = response.data;
+    } else {
+      auditsSeries.value = response.data;
+    }
+  } catch (error) {
+    Notify.create({
+      type: "negative",
+      message: getApiErrorMessage(
+        error,
+        "Não foi possível carregar os gráficos do painel."
+      )
+    });
+  } finally {
+    isSeriesLoading.value = false;
+  }
+}
+
+async function loadDashboard(): Promise<void> {
   await auth.fetchUser();
 
   if (!auth.can(Permission.DashboardCards)) {
@@ -121,7 +164,14 @@ async function loadStats(): Promise<void> {
   isLoading.value = true;
 
   try {
-    stats.value = await fetchDashboardStats();
+    const [statsData, seriesData] = await Promise.all([
+      fetchDashboardStats(),
+      fetchDashboardSeries(usersRange.value)
+    ]);
+
+    stats.value = statsData;
+    usersSeries.value = seriesData.data;
+    auditsSeries.value = seriesData.data;
   } catch (error) {
     Notify.create({
       type: "negative",
@@ -135,8 +185,16 @@ async function loadStats(): Promise<void> {
   }
 }
 
+watch(usersRange, range => {
+  void loadSeries("users", range);
+});
+
+watch(auditsRange, range => {
+  void loadSeries("audits", range);
+});
+
 onMounted(() => {
-  void loadStats();
+  void loadDashboard();
 });
 </script>
 
@@ -149,39 +207,62 @@ onMounted(() => {
       Você não tem permissão para ver os cards do painel.
     </div>
 
-    <div v-else class="row q-col-gutter-md">
-      <div
-        v-for="card in cards"
-        :key="card.key"
-        class="col-12 col-sm-6 col-md-3"
-      >
-        <q-card
-          flat
-          bordered
-          class="dashboard-card cursor-pointer"
-          role="link"
-          tabindex="0"
-          @click="onCardClick(card)"
-          @keyup.enter="onCardClick(card)"
+    <template v-else>
+      <div class="row q-col-gutter-md">
+        <div
+          v-for="card in cards"
+          :key="card.key"
+          class="col-12 col-sm-6 col-md-3"
         >
-          <q-card-section class="row items-center no-wrap">
-            <q-avatar
-              rounded
-              size="48px"
-              :color="card.color"
-              text-color="white"
-              :icon="card.icon"
-            />
-            <div class="q-ml-md ellipsis">
-              <div class="text-caption text-grey-7">{{ card.label }}</div>
-              <div class="text-h5 text-weight-medium">
-                {{ isLoading ? "…" : card.value }}
+          <q-card
+            flat
+            bordered
+            class="dashboard-card cursor-pointer"
+            role="link"
+            tabindex="0"
+            @click="onCardClick(card)"
+            @keyup.enter="onCardClick(card)"
+          >
+            <q-card-section class="row items-center no-wrap">
+              <q-avatar
+                rounded
+                size="48px"
+                :color="card.color"
+                text-color="white"
+                :icon="card.icon"
+              />
+              <div class="q-ml-md ellipsis">
+                <div class="text-caption text-grey-7">{{ card.label }}</div>
+                <div class="text-h5 text-weight-medium">
+                  {{ isLoading ? "…" : card.value }}
+                </div>
               </div>
-            </div>
-          </q-card-section>
-        </q-card>
+            </q-card-section>
+          </q-card>
+        </div>
       </div>
-    </div>
+
+      <div class="row q-col-gutter-md q-mt-md">
+        <div class="col-12 col-lg-6">
+          <DashboardSeriesCard
+            v-model:time-range="usersRange"
+            title="Usuários cadastrados"
+            category="users"
+            :data="usersSeries"
+            :loading="isLoading || isSeriesLoading"
+          />
+        </div>
+        <div class="col-12 col-lg-6">
+          <DashboardSeriesCard
+            v-model:time-range="auditsRange"
+            title="Auditorias"
+            category="audits"
+            :data="auditsSeries"
+            :loading="isLoading || isSeriesLoading"
+          />
+        </div>
+      </div>
+    </template>
   </q-page>
 </template>
 

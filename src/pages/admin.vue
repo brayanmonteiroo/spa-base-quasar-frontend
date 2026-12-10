@@ -39,7 +39,7 @@ const accountAriaLabel = computed(() =>
 
 const navSections: NavSection[] = [
   {
-    label: "Menu",
+    label: "Visão geral",
     items: [
       {
         label: "Painel",
@@ -50,7 +50,7 @@ const navSections: NavSection[] = [
     ]
   },
   {
-    label: "Configurações",
+    label: "Administração",
     items: [
       {
         label: "Usuários",
